@@ -1,0 +1,71 @@
+
+####======================== Created EC2 instance on the AWS =========================####
+
+1) first created EC2 instance in the AWS 
+2) install ubuntu in the AWS
+3) created learning-key.pem file in the AWS 
+
+test@ubuntu2204:~/Downloads$ ls
+test@ubuntu2204:~/Downloads$ ssh -i learning-key.pem ubuntu@ec2-52-66-86-6.ap-south-1.compute.amazonaws.com
+
+## If user face connectivity issue 
+test@ubuntu2204:~/Downloads$ chmod 400 learning-key.pem
+test@ubuntu2204:~/Downloads$ ssh -i learning-key.pem ubuntu@ec2-52-66-86-6.ap-south-1.compute.amazonaws.com
+
+
+## To See release version on terminal of linux 
+ubuntu@ip-172-31-41-96:~$ cat /etc/os-release
+
+## To see free memory space
+ubuntu@ip-172-31-41-96:~$ free -m
+
+## To see CPU 
+ubuntu@ip-172-31-41-96:~$ lscpu
+
+ubuntu@ip-172-31-41-96:~$ df -h
+
+## To know the Ip of the server 
+ubuntu@ip-172-31-41-96:~$ ip a
+
+ubuntu@ip-172-31-41-96:~$ sudo -i
+
+root@ip-172-31-41-96:~# apt-get update
+
+root@ip-172-31-41-96:~# nginx -t
+
+## install nginx
+root@ip-172-31-41-96:~# apt-get install nginx
+root@ip-172-31-41-96:~# service nginx status
+
+root@ip-172-31-41-96:~# cd /var/www/html/
+
+root@ip-172-31-41-96:/var/www/html# ls
+
+index.nginx-debian.html
+
+root@ip-172-31-41-96:/var/www/html# echo "Welcome to shivani's learning.com"> index.html
+
+root@ip-172-31-41-96:/var/www/html# curl localhost
+
+Welcome to shivani's learning.com
+
+
+-> how many ec2 instance we can run in free ec2 instace ?
+
+There's no cap like "you can only launch 1 instance." You can technically launch multiple EC2 instances simultaneously. The constraint is 750 free hours per month total, shared across all your instances combined — The legacy EC2 12-month free tier gives you 750 hours per month of t2.micro instances, or t3.micro in regions where t2.micro isn't available, enough for one instance running 24/7. 
+Amazon Web Services
+
+The math that matters:
+
+If you run two t3.micro instances, each uses 750 hours per month, totaling 1,500 hours — you'll be charged for 750 of those 
+Amazon Web Services
+So: 1 instance running 24/7 all month = fully free (uses all 750 hours)
+2 instances running 24/7 simultaneously = you'd use 1,500 hours combined, meaning half of that usage gets billed
+Alternatively, you could run several instances briefly and non-overlapping (e.g., 3 different micro instances for a few hours each, testing separate things) and stay within the 750-hour pool easily
+
+
+
+
+
+
+
